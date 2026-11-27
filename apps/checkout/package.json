@@ -9,6 +9,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@vercel/analytics": "catalog:",
     "@base-ui/react": "catalog:",
     "@football/shared": "workspace:*",
     "@football/transfermarkt": "workspace:*",
