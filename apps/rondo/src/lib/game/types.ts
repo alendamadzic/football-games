@@ -43,7 +43,7 @@ export type GameRestrictions = {
 
 export type GameConfig = {
   mode: Mode;
-  /** Seconds per turn (local) or for the whole session (arcade). null = off. "dynamic" = bracket-based shrinking timer. */
+  /** Seconds per answer: the clock restarts on every turn. null = off. "dynamic" = bracket-based shrinking timer. */
   turnSeconds: number | "dynamic" | null;
   /** Starting lives per player (local only; arcade is always 1). */
   lives: number;

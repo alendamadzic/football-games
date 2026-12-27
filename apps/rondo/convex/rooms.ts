@@ -4,6 +4,7 @@ import { v } from "convex/values";
 import { createInitialState, gameReducer } from "../src/lib/game/reducer";
 import type { GameState } from "../src/lib/game/types";
 import { type MutationCtx, mutation, query } from "./_generated/server";
+import { randomCode } from "./codes";
 import { careerClub, chainLink, gameConfig } from "./schema";
 
 const failReason = v.union(
@@ -18,17 +19,7 @@ const seedClub = v.object({
   badge: v.union(v.string(), v.null()),
 });
 
-// Unambiguous alphabet (no 0/O/1/I) for spoken/typed join codes.
-const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const CODE_LENGTH = 4;
-
-function randomCode(): string {
-  let out = "";
-  for (let i = 0; i < CODE_LENGTH; i++) {
-    out += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
-  }
-  return out;
-}
 
 async function roomByCode(ctx: MutationCtx, code: string) {
   return ctx.db
@@ -52,9 +43,9 @@ export const createRoom = mutation({
   args: { hostDeviceId: v.string(), hostName: v.string() },
   handler: async (ctx, { hostDeviceId, hostName }) => {
     // Find a free code (collisions are rare; retry a handful of times).
-    let code = randomCode();
+    let code = randomCode(CODE_LENGTH);
     for (let i = 0; i < 8 && (await roomByCode(ctx, code)); i++) {
-      code = randomCode();
+      code = randomCode(CODE_LENGTH);
     }
     const now = Date.now();
     await ctx.db.insert("rooms", {

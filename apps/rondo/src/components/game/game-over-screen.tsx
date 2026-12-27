@@ -5,6 +5,8 @@ import { Home, RotateCcw, Share2, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
+import { ChallengeResult } from "@/components/challenge/challenge-result";
+import { RunResult } from "@/components/leaderboard/run-result";
 import { getNationEntry, getPositionEntry } from "@/lib/game/difficulty";
 import { generateShareImage } from "@/lib/game/share-image";
 import type { GameConfig, GameState } from "@/lib/game/types";
@@ -47,7 +49,8 @@ async function shareResult(state: GameState): Promise<void> {
 }
 
 export function GameOverScreen() {
-  const { state, resetToSetup, isOnline, isHost, rematch } = useGame();
+  const { state, resetToSetup, isOnline, isHost, rematch, run, challenge } =
+    useGame();
   const [sharing, setSharing] = useState(false);
   const isArcade = state.mode === "arcade";
   const winner = state.players.find((p) => p.id === state.winnerId);
@@ -95,6 +98,12 @@ export function GameOverScreen() {
           </>
         )}
       </div>
+
+      {challenge && (
+        <ChallengeResult challenge={challenge} score={state.score} />
+      )}
+
+      {run && state.score > 0 && <RunResult run={run} chain={state.chain} />}
 
       <GameSettings config={state.config} />
 
@@ -174,7 +183,7 @@ function GameSettings({ config }: { config: GameConfig }) {
           {timerLabel(turnSeconds)}
         </span>
         <span className="font-heading text-xs tracking-widest uppercase text-muted-foreground">
-          {config.mode === "arcade" ? "Session timer" : "Turn timer"}
+          {config.mode === "arcade" ? "Answer timer" : "Turn timer"}
         </span>
       </div>
       {nation && (

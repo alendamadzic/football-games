@@ -1,5 +1,6 @@
+import { Button } from "@football/ui/components/button";
 import { MoreGames } from "@football/ui/components/more-games";
-import { ArrowRight, Globe, Users, Zap } from "lucide-react";
+import { ArrowRight, Globe, Trophy, Users, Zap } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Wordmark } from "@/components/wordmark";
@@ -82,6 +83,16 @@ export default function HomePage() {
             accent="bg-accent text-accent-foreground"
           />
         </div>
+
+        <Button
+          size="lg"
+          variant="outline"
+          nativeButton={false}
+          render={<Link href="/leaderboard" />}
+        >
+          <Trophy aria-hidden />
+          Arcade leaderboard
+        </Button>
 
         <MoreGames current="rondo" className="max-w-4xl" />
       </section>

@@ -6,7 +6,8 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "bun test"
   },
   "dependencies": {
     "@vercel/analytics": "catalog:",
@@ -31,10 +32,12 @@
   "devDependencies": {
     "@football/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
+    "@types/bun": "^1.5.0",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "babel-plugin-react-compiler": "catalog:",
+    "convex-test": "^0.0.76",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
   }
