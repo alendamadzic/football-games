@@ -69,7 +69,7 @@ export function GameScreen() {
       : (refPlayer?.name ?? "");
 
   return (
-    <div className="pitch-backdrop mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:py-8">
+    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:py-8">
       {/* Status row */}
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
         {isArcade ? (

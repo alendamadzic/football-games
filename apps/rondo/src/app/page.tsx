@@ -47,7 +47,7 @@ export default function HomePage() {
         <ThemeToggle />
       </div>
 
-      <section className="pitch-backdrop flex flex-1 flex-col items-center justify-center gap-10 px-4 py-16 text-center sm:py-20">
+      <section className="flex flex-1 flex-col items-center justify-center gap-10 px-4 py-16 text-center sm:py-20">
         <div className="flex flex-col items-center gap-4">
           <Wordmark size="xl" />
           <p className="max-w-md font-heading text-lg tracking-wide text-muted-foreground uppercase sm:text-xl">
