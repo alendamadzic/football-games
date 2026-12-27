@@ -87,6 +87,24 @@ export const gameState = v.object({
   winnerId: v.union(v.string(), v.null()),
 });
 
+/** Mirrors `Board` in `src/lib/game/leaderboard.ts`. */
+export const arcadeTimer = v.union(
+  v.literal(30),
+  v.literal(60),
+  v.literal(180),
+  v.literal(300),
+  v.literal(600),
+  v.literal("dynamic"),
+);
+
+export const board = v.object({
+  timer: arcadeTimer,
+  nationality: v.boolean(),
+  position: v.boolean(),
+});
+
+export const startingClub = v.object({ id: v.string(), name: v.string() });
+
 export const member = v.object({
   deviceId: v.string(),
   name: v.string(),
@@ -113,4 +131,43 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("by_code", ["code"]),
+
+  /** One Arcade run, opened when play starts and scored by the server. */
+  runs: defineTable({
+    deviceId: v.string(),
+    timer: arcadeTimer,
+    restrictions,
+    seed: startingClub,
+    startedAt: v.number(),
+    /** Set once the submitted chain has been re-checked against the API. */
+    score: v.union(v.number(), v.null()),
+  }),
+
+  /** Leaderboard places: each device's best claimed run per board. */
+  entries: defineTable({
+    /** `boardKey()` of the settings played. */
+    board: v.string(),
+    /** Negated so ascending order is best first, then earliest claim. */
+    negScore: v.number(),
+    deviceId: v.string(),
+    name: v.string(),
+    runId: v.id("runs"),
+  })
+    .index("by_board_and_negScore", ["board", "negScore"])
+    .index("by_board_and_deviceId", ["board", "deviceId"]),
+
+  /** A shared run for someone else to beat from the same start. */
+  challenges: defineTable({
+    code: v.string(),
+    runId: v.id("runs"),
+    name: v.string(),
+    score: v.number(),
+    /** Leaderboard place when shared, if it had one. */
+    rank: v.union(v.number(), v.null()),
+    timer: arcadeTimer,
+    restrictions,
+    seed: startingClub,
+  })
+    .index("by_code", ["code"])
+    .index("by_runId", ["runId"]),
 });

@@ -2,6 +2,7 @@
 
 import { shuffledStartingClubNames } from "@/lib/game/starting-clubs";
 import type { GameRestrictions } from "@/lib/game/types";
+import { findCareerClub } from "./career";
 import {
   getJerseyNumber,
   getPlayerClubs,
@@ -86,10 +87,7 @@ export async function verifyLinkAction(
     return { status: "unconfirmed" };
   }
 
-  const targetName = normalizeClubName(clubName);
-  const matched = knownClubs.some(
-    (club) => club.id === clubId || normalizeClubName(club.name) === targetName,
-  );
+  const matched = findCareerClub(knownClubs, { id: clubId, name: clubName });
 
   return matched ? { status: "valid" } : { status: "contradicted", knownClubs };
 }

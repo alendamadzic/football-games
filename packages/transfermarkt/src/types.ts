@@ -63,6 +63,8 @@ export interface TmPlayerProfile {
   id: string;
   name?: string;
   imageUrl?: string;
+  citizenship?: string[] | null;
+  position?: { main?: string | null; other?: string[] | null } | null;
   club?: {
     id: string;
     name: string;

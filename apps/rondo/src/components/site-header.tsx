@@ -1,3 +1,5 @@
+import { Button } from "@football/ui/components/button";
+import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Wordmark } from "@/components/wordmark";
@@ -9,7 +11,17 @@ export function SiteHeader() {
       <Link href="/" aria-label="rondo. home" className="outline-none">
         <Wordmark size="sm" />
       </Link>
-      <ThemeToggle />
+      <div className="flex items-center gap-1">
+        <Button
+          variant="ghost"
+          size="icon"
+          nativeButton={false}
+          render={<Link href="/leaderboard" aria-label="Leaderboard" />}
+        >
+          <Trophy aria-hidden />
+        </Button>
+        <ThemeToggle />
+      </div>
     </header>
   );
 }
