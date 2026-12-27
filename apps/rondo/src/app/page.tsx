@@ -1,4 +1,5 @@
 import { Button } from "@football/ui/components/button";
+import { MoreGames } from "@football/ui/components/more-games";
 import { ArrowRight, Globe, Trophy, Users, Zap } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -92,6 +93,8 @@ export default function HomePage() {
           <Trophy aria-hidden />
           Arcade leaderboard
         </Button>
+
+        <MoreGames current="rondo" className="max-w-4xl" />
       </section>
     </main>
   );
