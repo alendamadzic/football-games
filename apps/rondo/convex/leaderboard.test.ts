@@ -4,12 +4,13 @@ import type { FunctionReturnType } from "convex/server";
 import { convexTest } from "convex-test";
 import type { Board } from "../src/lib/game/leaderboard";
 import type { SubmittedLink } from "../src/lib/game/verify-chain";
-import { api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import schema from "./schema";
 
 const modules = {
   "./_generated/api.js": () => import("./_generated/api.js"),
   "./leaderboard.ts": () => import("./leaderboard"),
+  "./seed.ts": () => import("./seed"),
   "./verify.ts": () => import("./verify"),
 };
 
@@ -183,4 +184,27 @@ test("a challenge carries the same start and settings", async () => {
   expect(
     await t.query(api.leaderboard.getChallenge, { code: code.toLowerCase() }),
   ).toMatchObject({ name: "Ann", score: 4, rank: 1, timer: 60, seed: club(1) });
+});
+
+test("seeding fills every board, repeats safely and clears cleanly", async () => {
+  const { t, playAndClaim, top } = setup();
+  await playAndClaim("real", 9);
+  await t.mutation(internal.seed.fill, {});
+  await t.mutation(internal.seed.fill, {});
+
+  for (const timer of [30, 60, 180, 300, 600, "dynamic"] as const) {
+    for (const nationality of [false, true]) {
+      for (const position of [false, true]) {
+        const rows = await top({ timer, nationality, position });
+        const names = rows.map((row) => row.name);
+        expect(names).toContain("Samson");
+        expect(names).toContain("Mario");
+        expect(new Set(names).size).toBe(names.length);
+        expect(names.length).toBeLessThan(20);
+      }
+    }
+  }
+
+  await t.mutation(internal.seed.clear, {});
+  expect((await top()).map((row) => row.name)).toEqual(["real"]);
 });
