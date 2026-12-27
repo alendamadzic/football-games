@@ -112,8 +112,12 @@
   }
 }
 
-/* Subtle floodlit pitch-stripe backdrop for game surfaces. */
-@utility pitch-backdrop {
+/*
+ * Subtle floodlit pitch-stripe backdrop, full width on every page. Unlayered,
+ * and `html body` rather than `body`, so it also wins over the inline styles
+ * of Next's built-in 404 page.
+ */
+html body {
   background-image: repeating-linear-gradient(
     90deg,
     color-mix(in oklch, var(--foreground) 3%, transparent) 0 2px,
