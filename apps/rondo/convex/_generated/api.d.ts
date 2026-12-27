@@ -8,7 +8,11 @@
  * @module
  */
 
+import type * as codes from "../codes.js";
+import type * as leaderboard from "../leaderboard.js";
 import type * as rooms from "../rooms.js";
+import type * as seed from "../seed.js";
+import type * as verify from "../verify.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +21,11 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  codes: typeof codes;
+  leaderboard: typeof leaderboard;
   rooms: typeof rooms;
+  seed: typeof seed;
+  verify: typeof verify;
 }>;
 
 /**

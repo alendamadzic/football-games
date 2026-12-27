@@ -5,6 +5,8 @@
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-display);
   --color-volt: var(--volt);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
   --color-pitch-line: var(--pitch-line);
 }
 
@@ -33,6 +35,8 @@
   --input: oklch(0.886 0.012 130);
   --ring: oklch(0.83 0.205 132);
   --volt: oklch(0.83 0.205 132);
+  --silver: oklch(0.8 0.012 150);
+  --bronze: oklch(0.72 0.1 55);
   --pitch-line: oklch(0.886 0.012 130);
   --chart-1: oklch(0.83 0.205 132);
   --chart-2: oklch(0.723 0.19 145);
@@ -70,6 +74,8 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.87 0.215 131);
   --volt: oklch(0.87 0.215 131);
+  --silver: oklch(0.86 0.012 150);
+  --bronze: oklch(0.74 0.1 58);
   --pitch-line: oklch(1 0 0 / 8%);
   --chart-1: oklch(0.87 0.215 131);
   --chart-2: oklch(0.74 0.2 142);

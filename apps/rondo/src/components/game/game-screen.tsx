@@ -3,6 +3,7 @@
 import { Button } from "@football/ui/components/button";
 import { Flag, Loader2, SkipForward } from "lucide-react";
 import { useCallback } from "react";
+import { ChallengeIntro } from "@/components/challenge/challenge-intro";
 import { useCountdown } from "@/hooks/use-countdown";
 import {
   getDynamicSeconds,
@@ -27,7 +28,8 @@ import { TimerBar } from "./timer-bar";
 import { TurnBanner } from "./turn-banner";
 
 export function GameScreen() {
-  const { state, dispatch, isOnline, isMyTurn, isHost, skipTurn } = useGame();
+  const { state, dispatch, isOnline, isMyTurn, isHost, skipTurn, challenge } =
+    useGame();
   const isArcade = state.mode === "arcade";
 
   const handleTimeout = useCallback(() => {
@@ -53,7 +55,9 @@ export function GameScreen() {
     onExpire: handleTimeout,
   });
 
-  if (state.phase === "setup") return <SetupForm />;
+  if (state.phase === "setup") {
+    return challenge ? <ChallengeIntro challenge={challenge} /> : <SetupForm />;
+  }
   if (state.phase === "gameover") return <GameOverScreen />;
 
   const refClub = referenceClub(state);
@@ -81,7 +85,7 @@ export function GameScreen() {
           <TimerBar
             remaining={remaining}
             total={effectiveSeconds}
-            label={isDynamic ? "Dynamic Turn" : isArcade ? "Session" : "Turn"}
+            label={isDynamic ? "Dynamic Turn" : isArcade ? "Answer" : "Turn"}
           />
         )}
       </div>

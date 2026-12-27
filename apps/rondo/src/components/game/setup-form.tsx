@@ -4,13 +4,16 @@ import { Button } from "@football/ui/components/button";
 import { Input } from "@football/ui/components/input";
 import { Label } from "@football/ui/components/label";
 import { Loader2, Play, Plus, TriangleAlert, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MAJOR_NATION_NAMES,
   RESTRICTED_POSITIONS,
 } from "@/lib/game/difficulty";
+import { ARCADE_TIMER_OPTIONS } from "@/lib/game/leaderboard";
 import type { GameConfig } from "@/lib/game/types";
+import { loadLastBoard } from "@/lib/storage";
 import { useGame } from "./game-provider";
+import { Segmented } from "./segmented";
 
 const MAX_PLAYERS = 8;
 
@@ -23,46 +26,7 @@ const LOCAL_TIMER_OPTIONS = [
   { label: "Dynamic", value: "dynamic" as const },
 ] as const;
 
-const ARCADE_TIMER_OPTIONS = [
-  { label: "30s", value: 30 },
-  { label: "1m", value: 60 },
-  { label: "3m", value: 180 },
-  { label: "5m", value: 300 },
-  { label: "10m", value: 600 },
-  { label: "Dynamic", value: "dynamic" as const },
-] as const;
-
 const LIVES_OPTIONS = [1, 2, 3] as const;
-
-function Segmented<T extends string | number | boolean | null>({
-  options,
-  value,
-  onChange,
-}: {
-  options: readonly { label: string; value: T }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <div className="inline-flex flex-wrap gap-1.5">
-      {options.map((opt) => {
-        const selected = opt.value === value;
-        return (
-          <Button
-            key={String(opt.value)}
-            type="button"
-            aria-pressed={selected}
-            variant={selected ? "default" : "outline"}
-            size="sm"
-            onClick={() => onChange(opt.value)}
-          >
-            {opt.label}
-          </Button>
-        );
-      })}
-    </div>
-  );
-}
 
 export function SetupForm() {
   const { mode, startGame, starting, startError } = useGame();
@@ -74,6 +38,16 @@ export function SetupForm() {
   const [nationalityEnabled, setNationalityEnabled] = useState(false);
   const [positionEnabled, setPositionEnabled] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Arcade reopens on the settings last played or viewed on the leaderboard.
+  // Read after mount: localStorage isn't there for the server render.
+  useEffect(() => {
+    const board = isArcade ? loadLastBoard() : null;
+    if (!board) return;
+    setTurnSeconds(board.timer);
+    setNationalityEnabled(board.nationality);
+    setPositionEnabled(board.position);
+  }, [isArcade]);
 
   function updateName(index: number, value: string) {
     setNames((prev) => prev.map((n, i) => (i === index ? value : n)));
@@ -144,7 +118,7 @@ export function SetupForm() {
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {isArcade
-            ? "Build the longest chain you can before the clock runs out."
+            ? "Build the longest chain you can. The clock restarts with every correct answer."
             : "Take turns on one device. A wrong link costs a life — last one standing wins."}
         </p>
       </div>
@@ -222,11 +196,9 @@ export function SetupForm() {
 
         <section className="flex flex-col gap-3">
           <Label className="font-heading text-xs tracking-widest uppercase">
-            {isArcade ? "Session timer" : "Turn timer"}
+            {isArcade ? "Answer timer" : "Turn timer"}
             <span className="ml-2 font-sans text-xs font-normal tracking-normal text-muted-foreground normal-case">
-              {isArcade
-                ? "total time on the clock"
-                : "time to answer each turn"}
+              {isArcade ? "time for each answer" : "time to answer each turn"}
             </span>
           </Label>
           <Segmented

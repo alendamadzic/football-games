@@ -23,7 +23,7 @@ function timerLabel(
   if (turnSeconds === "dynamic") return "Dynamic timer";
   if (turnSeconds === null) return "No timer";
   const val = turnSeconds < 60 ? `${turnSeconds}s` : `${turnSeconds / 60}m`;
-  return `${val} ${isArcade ? "session" : "per turn"}`;
+  return `${val} ${isArcade ? "per answer" : "per turn"}`;
 }
 
 function roundRect(
