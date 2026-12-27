@@ -1,3 +1,4 @@
+import { MoreGames } from "@football/ui/components/more-games";
 import { cn } from "@football/ui/lib/utils";
 import Link from "next/link";
 import { STARTING_SCORE } from "@/lib/game/engine";
@@ -66,6 +67,8 @@ export default function Home() {
       <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
         pick your game · game on
       </p>
+
+      <MoreGames current="checkout" />
     </div>
   );
 }

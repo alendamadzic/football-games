@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@football/ui/components/button";
+import { MoreGames } from "@football/ui/components/more-games";
 import { cn } from "@football/ui/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Masthead } from "@/components/designs/album/Masthead";
@@ -154,6 +155,8 @@ export function AlbumGame({ match }: { match: Match }) {
             />
           </div>
         )}
+
+        <MoreGames current="xi" className="mx-auto mt-6 max-w-3xl" />
       </main>
 
       {!over && <StickerBar match={match} game={game} photos={photos} />}

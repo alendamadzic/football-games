@@ -1,3 +1,4 @@
+import { MoreGames } from "@football/ui/components/more-games";
 import { ArrowRight, Globe, Users, Zap } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -81,6 +82,8 @@ export default function HomePage() {
             accent="bg-accent text-accent-foreground"
           />
         </div>
+
+        <MoreGames current="rondo" className="max-w-4xl" />
       </section>
     </main>
   );
